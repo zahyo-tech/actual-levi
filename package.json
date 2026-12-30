@@ -38,7 +38,7 @@
     "start:android": "yarn build:browser --mobile && yarn workspace mobile-client start:android",
     "build:server": "yarn build:browser && yarn workspace @actual-app/sync-server build",
     "build:browser": "./bin/package-browser",
-    "build:levi": "./bin/package-browser --skip-translations",
+    "build:levi": "yarn workspace @actual-app/crdt build && yarn workspace @actual-app/core build && yarn workspace plugins-service build && yarn workspace @actual-app/web build:browser",
     "test:custom": "node --test packages/desktop-client/src/custom/analytics.test.ts",
     "build:desktop": "./bin/package-electron",
     "build:plugins-service": "yarn workspace plugins-service build",

@@ -1,0 +1,17 @@
+name: Levi Stage 1
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [master]
+
+jobs:
+  verify:
+    uses: zahyo-tech/levi-action/.github/workflows/verify-stage1.yml@v0.2.4
+    with:
+      node_version: "24"
+      skip_audit: true
+      action_ref: "v0.2.4"
+    permissions:
+      contents: read

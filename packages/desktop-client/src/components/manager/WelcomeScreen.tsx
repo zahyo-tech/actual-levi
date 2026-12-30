@@ -12,6 +12,7 @@ import { View } from '@actual-app/components/view';
 import * as Platform from '@actual-app/core/shared/platform';
 import { css, keyframes } from '@emotion/css';
 
+import { BRAND_CONFIG } from '../../custom/brand';
 import { createBudget } from '#budgetfiles/budgetfilesSlice';
 import { Link } from '#components/common/Link';
 import { useServerURL } from '#components/ServerContext';
@@ -78,7 +79,11 @@ export function WelcomeScreen() {
           style={{ color: theme.pageTextPositive }}
         />
         <Text style={{ ...styles.veryLargeText, textAlign: 'center' }}>
-          <Trans>Welcome to Actual</Trans>
+          {BRAND_CONFIG.appName === 'Actual' ? (
+            <Trans>Welcome to Actual</Trans>
+          ) : (
+            `Welcome to ${BRAND_CONFIG.appName}`
+          )}
         </Text>
         <Text
           style={{
@@ -87,8 +92,20 @@ export function WelcomeScreen() {
             fontStyle: 'italic',
           }}
         >
-          <Trans>Your finances - made simple</Trans>
+          {BRAND_CONFIG.tagline}
         </Text>
+        {BRAND_CONFIG.welcomeNote && (
+          <Text
+            style={{
+              color: theme.pageTextSubdued,
+              textAlign: 'center',
+              fontSize: 13,
+              marginTop: 4,
+            }}
+          >
+            {BRAND_CONFIG.welcomeNote}
+          </Text>
+        )}
       </View>
 
       <View

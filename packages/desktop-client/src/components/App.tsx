@@ -37,6 +37,7 @@ import {
 import { signOut } from '#users/usersSlice';
 import { ExposeNavigate } from '#util/router-tools';
 
+import { BrandRuntime } from '../custom/BrandRuntime';
 import { AppBackground } from './AppBackground';
 import { BudgetMonthCountProvider } from './budget/BudgetMonthCountContext';
 import { AriaRouterProvider } from './common/AriaRouterProvider';
@@ -245,6 +246,7 @@ export function App() {
                       </ErrorBoundary>
                       <ThemeStyle />
                       <CustomThemeStyle />
+                      <BrandRuntime />
                       <ErrorBoundary FallbackComponent={FatalError}>
                         <Modals />
                       </ErrorBoundary>

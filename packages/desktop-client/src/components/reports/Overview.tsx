@@ -50,6 +50,7 @@ import {
   useUpdateDashboardWidgetsMutation,
 } from '#reports/mutations';
 
+import { CustomInsightsSection } from '../../custom/widgets/CustomInsightsSection';
 import { NON_DRAGGABLE_AREA_CLASS_NAME } from './constants';
 import { DashboardHeader } from './DashboardHeader';
 import './overview.scss';
@@ -800,6 +801,7 @@ export function Overview({ dashboard }: OverviewProps) {
                 : null),
             }}
           >
+            <CustomInsightsSection />
             {isMounted && (
               <ReactGridLayout
                 width={containerWidth}

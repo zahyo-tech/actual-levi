@@ -1,0 +1,59 @@
+{
+  "$schema": "https://levi.zahyo.tech/schemas/levi.v1.json",
+  "schema": "levi.v1",
+  "mode": "upstream",
+  "description": "Local-first personal finance and budgeting project with customizable runway and subscription insights (built on Actual Budget).",
+  "customization": {
+    "seams": [
+      {
+        "path": "packages/desktop-client/src/custom/brand.ts",
+        "role": "branding",
+        "description": "App name, tagline, hex accent color, welcome note, currency symbol, and runway/savings/subscription targets."
+      },
+      {
+        "path": "packages/desktop-client/src/custom/analytics.ts",
+        "role": "config",
+        "description": "Pure TypeScript personal-finance analytics (recurring subscription detection, runway & savings math, top categories)."
+      },
+      {
+        "path": "packages/desktop-client/src/custom/widgets/**",
+        "role": "extensions",
+        "description": "Drop-in personal finance dashboard cards rendered inside Reports with live SQLite transaction data."
+      },
+      {
+        "path": "packages/desktop-client/src/custom/analytics.test.ts",
+        "role": "config",
+        "description": "Unit tests verifying custom brand invariants and personal-finance calculations."
+      }
+    ],
+    "core_patches": [],
+    "guide": "CUSTOMIZE.md"
+  },
+  "verify": {
+    "runtime": "node-24",
+    "profile": "yarn-scripts",
+    "steps": ["test:custom", "build:levi"],
+    "requirements": {
+      "os": "any",
+      "gpu": false
+    }
+  },
+  "deploy": {
+    "kind": "static",
+    "output_dir": "packages/desktop-client/build",
+    "env_required": []
+  },
+  "factory": {
+    "listed": true,
+    "open_tasks_label": "levi-open",
+    "stage2_review": {
+      "trigger": "maintainer",
+      "max_usd_per_pr": 0.65,
+      "max_usd_per_day": 15
+    },
+    "maintenance": {
+      "schedule": "weekly",
+      "auto_pr": true
+    }
+  }
+}

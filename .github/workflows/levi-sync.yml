@@ -1,0 +1,16 @@
+name: Levi Upstream Sync
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    uses: zahyo-tech/levi-action/.github/workflows/sync-upstream.yml@v0.2.4
+    with:
+      action_ref: "v0.2.4"
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
